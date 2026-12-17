@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>KMusic Player</title>
+<!--
+  KMusic Player カスタムCastレシーバー（v1.80）
+  使い方:
+  1. このファイルをHTTPSで公開できる場所（自分のサーバー等）に置く
+  2. Google Cast SDK Developer Console (cast.google.com/publish) で
+     カスタムレシーバーを登録し、URLにこのファイルのURLを指定する
+  3. 発行されたアプリIDを、KMusic Playerの設定
+     「Castレシーバー アプリID」へ入れてアプリを再起動する
+  これでキャスト側にKMusic Playerの名前とアイコンが表示されます。
+-->
+<style>
+  body { margin: 0; background: #000; color: #fff; font-family: sans-serif; }
+  cast-media-player {
+    --splash-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%23000000'/%3E%3Ctext x='256' y='340' font-size='300' font-family='sans-serif' font-weight='bold' fill='%232196F3' fill-opacity='0.35' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='256' cy='256' r='150' fill='%232196F3'/%3E%3Cpath d='M215 175 L355 256 L215 337 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+    --splash-size: 40vmin;
+    --logo-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ctext x='256' y='340' font-size='300' font-family='sans-serif' font-weight='bold' fill='%232196F3' fill-opacity='0.35' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='256' cy='256' r='150' fill='%232196F3'/%3E%3Cpath d='M215 175 L355 256 L215 337 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+    --logo-size: 8vmin;
+    --playback-logo-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Ctext x='256' y='340' font-size='300' font-family='sans-serif' font-weight='bold' fill='%232196F3' fill-opacity='0.35' text-anchor='middle'%3EK%3C/text%3E%3Ccircle cx='256' cy='256' r='150' fill='%232196F3'/%3E%3Cpath d='M215 175 L355 256 L215 337 Z' fill='%23ffffff'/%3E%3C/svg%3E");
+    --font-family: sans-serif;
+    --theme-hue: 207;
+    --progress-color: #2196F3;
+  }
+  #app-name {
+    position: fixed; left: 0; right: 0; bottom: 12vh;
+    text-align: center; font-size: 5vmin; font-weight: bold;
+    pointer-events: none;
+  }
+</style>
+<script src="//www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+</head>
+<body>
+<cast-media-player></cast-media-player>
+<div id="app-name">KMusic Player</div>
+<script>
+  const context = cast.framework.CastReceiverContext.getInstance();
+  const playerManager = context.getPlayerManager();
+  const appName = document.getElementById('app-name');
+  playerManager.addEventListener(
+    cast.framework.events.EventType.PLAYER_LOAD_COMPLETE,
+    () => { appName.style.display = 'none'; });
+  playerManager.addEventListener(
+    cast.framework.events.EventType.MEDIA_FINISHED,
+    () => { appName.style.display = ''; });
+  context.start({ disableIdleTimeout: true });
+</script>
+</body>
+</html>
